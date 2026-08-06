@@ -1,0 +1,543 @@
+/* =====================================================
+   PharmaCheck — Custom Styles & Animations
+   Palette: Sky Blue · White · Charcoal Black
+   ===================================================== */
+
+/* ---------- Base / Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f6ff;
+}
+
+/* =====================================================
+   HEADER DECORATIONS
+   ===================================================== */
+
+.site-header {
+  box-shadow: 0 1px 0 #e0f2fe, 0 2px 8px rgba(3,105,161,.05);
+}
+
+/* Pill-shaped blobs floating in the header bg */
+.deco-pill {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.deco-pill--header-1 {
+  width: 80px; height: 28px;
+  background: #e0f2fe;
+  opacity: 0.7;
+  top: -6px; right: 180px;
+  transform: rotate(-20deg);
+}
+.deco-pill--header-2 {
+  width: 44px; height: 18px;
+  background: #bae6fd;
+  opacity: 0.5;
+  bottom: -4px; right: 120px;
+  transform: rotate(12deg);
+}
+
+/* Logo pulse ring */
+.brand-logo { position: relative; }
+.logo-pulse {
+  position: absolute;
+  inset: -3px;
+  border-radius: 14px;
+  border: 2px solid #38bdf8;
+  opacity: 0;
+  animation: logoPulse 2.4s ease-out infinite;
+}
+
+@keyframes logoPulse {
+  0%   { opacity: 0; transform: scale(0.9); }
+  40%  { opacity: 0.4; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+/* Header stat badges */
+.header-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+/* =====================================================
+   HERO SECTION
+   ===================================================== */
+
+.hero-section {
+  background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 50%, #f0f6ff 100%);
+  border-bottom: 1px solid #bae6fd;
+}
+
+/* Floating blob shapes behind hero content */
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: blobFloat 6s ease-in-out infinite;
+}
+.blob-1 {
+  width: 200px; height: 70px;
+  background: #bae6fd;
+  opacity: 0.25;
+  top: 10px; right: -30px;
+  transform: rotate(-18deg);
+  animation-delay: 0s;
+}
+.blob-2 {
+  width: 100px; height: 38px;
+  background: #7dd3fc;
+  opacity: 0.2;
+  bottom: 8px; left: 10px;
+  transform: rotate(10deg);
+  animation-delay: 2s;
+}
+.blob-3 {
+  width: 56px; height: 22px;
+  background: #38bdf8;
+  opacity: 0.18;
+  top: 30px; left: 30%;
+  transform: rotate(-6deg);
+  animation-delay: 4s;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--r, -18deg)); }
+  50%       { transform: translateY(-6px) rotate(var(--r, -18deg)); }
+}
+
+/* Live dot indicator */
+.live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* Mini stats in hero */
+.mini-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #475569;
+  background: white;
+  border: 1px solid #e0f2fe;
+  border-radius: 20px;
+  padding: 4px 10px;
+  box-shadow: 0 1px 3px rgba(3,105,161,.06);
+}
+.mini-stat strong { color: #0369a1; }
+
+/* Hero illustration gentle float */
+.hero-illustration {
+  animation: heroFloat 4s ease-in-out infinite;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* =====================================================
+   SECTION DIVIDER
+   ===================================================== */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 0 12px;
+}
+.divider-pill {
+  display: inline-block;
+  width: 22px; height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #bae6fd 0%, transparent 100%);
+}
+
+/* =====================================================
+   PANEL LABEL
+   ===================================================== */
+
+.panel-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-label__dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.panel-label__text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+.panel-pill-deco {
+  margin-left: auto;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   FEATURE CARDS
+   ===================================================== */
+
+.feature-card {
+  box-shadow: 0 1px 3px rgba(3,105,161,.06), 0 4px 16px rgba(3,105,161,.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.feature-card:hover {
+  box-shadow: 0 4px 20px rgba(3,105,161,.1), 0 1px 4px rgba(3,105,161,.08);
+  transform: translateY(-1px);
+}
+
+/* Top-left corner accent blob */
+.card-corner-deco {
+  position: absolute;
+  top: -18px; left: -18px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e0f2fe 0%, transparent 70%);
+  pointer-events: none;
+}
+.card-corner-deco--right {
+  top: -18px; left: auto; right: -18px;
+}
+
+/* Icon badge (small coloured circle with icon inside) */
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.icon-badge--sky { background: #0284c7; }
+
+/* =====================================================
+   TAB NAVIGATION
+   ===================================================== */
+
+.tab-btn[aria-selected="true"] {
+  background-color: #ffffff;
+  color: #0369a1;
+  box-shadow: 0 1px 4px rgba(3, 105, 161, .12);
+}
+.tab-btn[aria-selected="false"] {
+  background-color: transparent;
+  color: #64748b;
+}
+.tab-btn[aria-selected="false"]:hover { color: #1e293b; }
+
+/* =====================================================
+   AUTOCOMPLETE
+   ===================================================== */
+
+.autocomplete-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+.autocomplete-list li {
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: #1e293b;
+  transition: background 0.12s ease;
+  border-radius: 6px;
+  margin: 0 4px;
+}
+.autocomplete-list li:hover,
+.autocomplete-list li.highlighted {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+.autocomplete-list li mark {
+  background: transparent;
+  color: #0284c7;
+  font-weight: 700;
+}
+
+/* =====================================================
+   DRUG CHIPS
+   ===================================================== */
+
+.drug-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 6px 10px 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #0369a1;
+  animation: chipIn 0.18s ease-out both;
+}
+.drug-chip:hover {
+  border-color: #38bdf8;
+  background-color: #e0f2fe;
+}
+.drug-chip button {
+  margin-left: 8px;
+  flex-shrink: 0;
+  color: #7dd3fc;
+  transition: color 0.15s ease, transform 0.15s ease;
+  line-height: 1;
+}
+.drug-chip button:hover {
+  color: #dc2626;
+  transform: scale(1.15);
+}
+
+/* =====================================================
+   EMPTY STATE ILLUSTRATIONS
+   ===================================================== */
+
+.empty-state-illo {
+  animation: illoWobble 3s ease-in-out infinite;
+}
+@keyframes illoWobble {
+  0%, 100% { transform: rotate(-2deg) scale(1); }
+  50%       { transform: rotate(2deg) scale(1.04); }
+}
+
+/* =====================================================
+   INTERACTION RESULT CARDS
+   ===================================================== */
+
+.interaction-card {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border-left: 4px solid transparent;
+  animation: fadeSlideIn 0.22s ease-out both;
+}
+.interaction-card.severity-none     { background-color: #f0fdf4; border-color: #16a34a; }
+.interaction-card.severity-minor    { background-color: #fefce8; border-color: #ca8a04; }
+.interaction-card.severity-moderate { background-color: #fff7ed; border-color: #ea580c; }
+.interaction-card.severity-major    { background-color: #fef2f2; border-color: #dc2626; }
+
+/* =====================================================
+   SEVERITY BADGES
+   ===================================================== */
+
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.severity-badge.none     { background: #dcfce7; color: #166534; }
+.severity-badge.minor    { background: #fef9c3; color: #854d0e; }
+.severity-badge.moderate { background: #ffedd5; color: #9a3412; }
+.severity-badge.major    { background: #fee2e2; color: #991b1b; }
+
+/* =====================================================
+   DOSE RESULT CARDS
+   ===================================================== */
+
+.dose-stat-card {
+  background: #f8faff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 12px 14px;
+  animation: fadeSlideIn 0.22s ease-out both;
+}
+.dose-stat-card .stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+.dose-stat-card .stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0369a1;
+  line-height: 1.2;
+}
+.dose-stat-card .stat-unit {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Warning max dose */
+.max-dose-warning {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  color: #9a3412;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  animation: fadeSlideIn 0.25s ease-out both;
+}
+.max-dose-warning svg { flex-shrink: 0; margin-top: 1px; }
+
+/* =====================================================
+   HOW IT WORKS STRIP
+   ===================================================== */
+
+.how-it-works {
+  background: white;
+  border: 1px solid #e0f2fe;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  transition: background 0.15s ease;
+}
+.how-step:hover { background: #f0f9ff; }
+
+.how-step__icon {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.how-step:hover .how-step__icon {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.how-step__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+/* =====================================================
+   FOOTER DECORATIONS
+   ===================================================== */
+
+.footer-blob {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.footer-blob--left {
+  width: 120px; height: 40px;
+  background: #e0f2fe;
+  opacity: 0.5;
+  bottom: 10px; left: -20px;
+  transform: rotate(-8deg);
+}
+.footer-blob--right {
+  width: 80px; height: 28px;
+  background: #bae6fd;
+  opacity: 0.4;
+  top: 12px; right: -10px;
+  transform: rotate(12deg);
+}
+
+/* =====================================================
+   TOAST NOTIFICATIONS
+   ===================================================== */
+
+#toast-container {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: #0f172a;
+  color: #f0f9ff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  max-width: 280px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18);
+  animation: toastIn 0.2s ease-out both;
+  pointer-events: auto;
+}
+.toast.toast-error   { background: #7f1d1d; }
+.toast.toast-success { background: #0c4a6e; }
+
+/* =====================================================
+   KEYFRAMES
+   ===================================================== */
+
+@keyframes chipIn {
+  from { opacity: 0; transform: scale(0.9) translateY(-4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(20px); }
+}
+
+/* =====================================================
+   SCROLLBAR & RESPONSIVE
+   ===================================================== */
+
+.autocomplete-list::-webkit-scrollbar { width: 4px; }
+.autocomplete-list::-webkit-scrollbar-track { background: transparent; }
+.autocomplete-list::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 4px; }
+
+@media (max-width: 640px) {
+  #toast-container { right: 12px; bottom: 12px; }
+  .dose-stat-card .stat-value { font-size: 1.1rem; }
+  .hero-illustration { display: none; }
+  .blob-1, .blob-2, .blob-3 { display: none; }
+}
